@@ -26,6 +26,8 @@ export interface ProjectRecord {
   bullets: string[];
   color: string;
   image: string | null;
+  /** "contain" shows the whole image (e.g. a logo) instead of cropping it to fill. */
+  imageFit?: "cover" | "contain";
   gallery: ProjectGalleryImage[];
   pills: string[];
   githubUrl?: string;

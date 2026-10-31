@@ -32,29 +32,62 @@ const projectsData: ProjectRecord[] = [
   {
     id: "aquafoil",
     title: "aQuaFoil",
-    subtitle: "Sustainable Performance",
-    tag: "Leadership · Project Management",
-    year: "2026 - 2027",
-    role: "Co-Founder",
-    tools: "OpenFOAM · Ansys · Rhino · Python",
+    subtitle: "Sustainable Foiling Moth · SuMoth Challenge 2027",
+    tag: "Leadership · Hydrofoil Design",
+    year: "2025 - 2027",
+    role: "Co-Founder & Team Captain",
+    tools: "Fusion 360 · OpenFOAM · Ansys · MarineShift360 · Python",
     summary:
-      "Co-founded a design team building a competition-grade foiling Moth for the SuMoth Challenge 2027.",
+      "Co-founded and captain a 30+ student team building a sustainable, competition-grade foiling Moth for the 2027 SuMoth Challenge on Lake Garda.",
     description:
-      "I co-founded aQuaFoil, a student design team at Queen's University that builds a foiling Moth sailboat. Our goal is to demonstrate that engineering can be both high performance and environmentally responsible.\n\nWe are building a foiling Moth, one of the fastest and most technically demanding sailboats in the world, built from timber and natural fibre composites.",
+      "I co-founded aQuaFoil with Andrew Chisholm in the fall of 2025. We are a Queen's University design team building a foiling Moth, an 11 ft single-handed dinghy that lifts its whole hull out of the water on hydrofoils and sails at 15 to 20+ knots.\n\nThe SuMoth Challenge adds a hard constraint: every material and fabrication choice has to meet measurable sustainability standards. Our answer is a flax and bio-epoxy composite hull with a timber structure, where CFD, FEA and MarineShift360 lifecycle assessments back each decision.\n\nWe are now in the 2026 design phase, freezing the hull, foil and control system geometry. The boat gets built in winter 2027 and races at Foiling Week in Malcesine, Italy in summer 2027. Below is the main lifting hydrofoil I modelled in Fusion 360.",
     bullets: [
-      "Leading a team of 30+ students from several programs at Queen's University.",
-      "Implementing an OpenFOAM CFD simulation pipeline for drag optimization.",
-      "Utilized Ansys to predict structural behavior of composite materials under up to 400 kg of load.",
+      "Co-leading 30+ students across CFD, structures, systems, sonar and business sub-teams.",
+      "Designed the main lifting hydrofoil (~870 mm span) in Fusion 360.",
+      "Built an OpenFOAM CFD pipeline for lift, drag and cavitation analysis of the hull and foil profiles.",
+      "Used Ansys to predict how the flax / bio-epoxy composite structure behaves under up to 400 kg of load.",
+      "Running MarineShift360 lifecycle assessments to keep material choices within the SuMoth sustainability budget.",
+      "Co-wrote the team's article on sustainable marine composites, published on aquafoil.ca.",
     ],
     color: "from-[#0f152a] to-[#1a2544]",
-    image: null,
-    gallery: [
-      { src: "/images/hero-1.jpg", caption: "Foil design" },
-      { src: "/images/hero-2.JPG", caption: "Hull rendering" },
-    ],
-    pills: ["Leadership", "Project Management", "Engineering Communication"],
+    image: "/images/moth-sailing.webp",
+    gallery: [],
+    pills: ["Leadership", "Hydrofoil Design", "CFD", "Sustainable Composites"],
     githubUrl: "https://github.com/Tojo-hung/Hull_Design",
     liveUrl: "https://www.aquafoil.ca/",
+    model3d: {
+      src: "/models/aquafoil-foil.glb",
+      poster: "/images/moth-sailing.webp",
+      alt: "Interactive CAD preview of the aQuaFoil main lifting hydrofoil.",
+      cameraOrbit: "30deg 55deg 100%",
+      cameraTarget: "auto auto auto",
+      fieldOfView: "30deg",
+    },
+  },
+  {
+    id: "cssic",
+    title: "CSSIC",
+    subtitle: "Canadian Student Semiconductor Industry Conference",
+    tag: "Event Organizing · Semiconductors",
+    year: "2026 - 2027",
+    role: "Logistics Coordinator",
+    tools: "Panel Design · Speaker Outreach · Event Logistics",
+    summary:
+      "Helping run the inaugural student-led conference connecting undergraduate engineers with Canada's semiconductor industry.",
+    description:
+      "Canadian semiconductor firms are scaling faster than the country can train engineers, yet very few upskilling programs reach undergraduates while they are choosing their careers. CSSIC is a student-led conference built to close that gap by showcasing domestic career pathways and connecting students directly with industry leaders.\n\nThe inaugural conference runs on January 21st, 2027 in Ottawa and Kanata North. As a Logistics Coordinator on the 10-person organizing team, I lead panel development: deciding what the panels cover, who should be on them, and how they fit the rest of the day.",
+    bullets: [
+      "Leading panel development, built around sector outlooks for Canadian semiconductors and the skills students need to get hired.",
+      "Identifying target speakers for each panel and running speaker outreach.",
+      "Coordinating panel plans with the team's industry and academic advisors.",
+      "Working with the logistics team on the event schedule across the Ottawa and Kanata North venues.",
+    ],
+    color: "from-white to-[#e6ebf2]",
+    image: "/images/cssic-logo.png",
+    imageFit: "contain",
+    gallery: [],
+    pills: ["Event Organizing", "Semiconductors", "Speaker Outreach"],
+    liveUrl: "https://www.cssic.ca/",
   },
   {
     id: "pole-figure-viewer",
@@ -307,7 +340,10 @@ export default function Projects() {
                     src={project.image}
                     alt={project.title}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(min-width: 1152px) 536px, (min-width: 768px) 50vw, 100vw"
+                    className={`transition-transform duration-500 group-hover:scale-105 ${
+                      project.imageFit === "contain" ? "object-contain p-10 pb-16" : "object-cover"
+                    }`}
                   />
                 ) : (
                   <span className="font-mono font-bold uppercase tracking-widest text-primary opacity-70 drop-shadow-md transition-opacity group-hover:opacity-100">
@@ -404,7 +440,12 @@ export default function Projects() {
                           src={selectedProject.image}
                           alt={selectedProject.title}
                           fill
-                          className="object-cover"
+                          sizes="(min-width: 1024px) 1024px, 100vw"
+                          className={
+                            selectedProject.imageFit === "contain"
+                              ? "object-contain p-10 pb-24 md:p-16 md:pb-32"
+                              : "object-cover"
+                          }
                         />
                       ) : (
                         <span className="font-mono text-2xl font-bold uppercase tracking-widest text-primary shadow-sm">
@@ -412,7 +453,11 @@ export default function Projects() {
                         </span>
                       )}
 
-                      <div className="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-90" />
+                      <div
+                        className={`absolute inset-0 bg-gradient-to-t from-surface to-transparent ${
+                          selectedProject.imageFit === "contain" ? "via-transparent" : "opacity-90"
+                        }`}
+                      />
                     </div>
 
                     <button
@@ -477,6 +522,7 @@ export default function Projects() {
                                     src={image.src}
                                     alt={image.caption}
                                     fill
+                                    sizes="(min-width: 1024px) 320px, (min-width: 768px) 25vw, (min-width: 640px) 45vw, 100vw"
                                     className="object-cover transition-transform group-hover:scale-105"
                                   />
                                   <div className="absolute inset-0 z-10 hidden bg-black/0 transition-colors group-hover:bg-black/20 md:block" />
@@ -602,6 +648,7 @@ export default function Projects() {
                       src={selectedProject.gallery[selectedImageIndex].src}
                       alt={selectedProject.gallery[selectedImageIndex].caption}
                       fill
+                      sizes="(min-width: 1280px) 1280px, 100vw"
                       className="object-contain drop-shadow-2xl"
                     />
                   </div>

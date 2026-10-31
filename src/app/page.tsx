@@ -22,9 +22,9 @@ export default function Home() {
       >
         <Hero />
         <About />
+        <Projects />
         <Skills />
         <Experience />
-        <Projects />
         <Contact />
       </motion.div>
     </AnimatePresence>
