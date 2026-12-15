@@ -42,11 +42,11 @@ export default function Header() {
     >
       <div className="max-w-6xl mx-auto px-6 h-12 flex items-center justify-between">
         
-        {/* Left: Logo/Initials */}
-        <div className="w-1/4">
-          <a href="#" className="text-xl font-bold font-sans tracking-tight hover:text-primary transition-colors">
-            T<span className="text-primary">.</span>H
-          </a>
+        {/* Left: Brand Name */}
+        <div className="w-auto md:w-1/4 shrink-0">
+          <Link href="/" className="text-xl font-bold font-sans tracking-tight whitespace-nowrap hover:text-primary transition-colors">
+            Thomas <span className="text-primary">Hung</span>
+          </Link>
         </div>
 
         {/* Center: Desktop Nav */}

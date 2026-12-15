@@ -3,18 +3,38 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
-import { PenTool, Code2, Wrench, Languages, Box, Cpu, Database, Droplet, Boxes } from "lucide-react";
+import {
+  Atom,
+  Compass,
+  Microscope,
+  FlaskConical,
+  Database,
+  Box,
+  PenTool,
+  Boxes,
+  Kanban,
+  Languages,
+} from "lucide-react";
+
+type SkillItem = {
+  title: string;
+  icon: React.ReactNode;
+  imgSrc?: string;
+  url?: string;
+};
 
 // Mock data acting as if fetched from Sanity
-const skillsData = [
-  { title: "SolidWorks", icon: <Box className="w-8 h-8" />, imgSrc: "https://icon.horse/icon/solidworks.com", proficiency: 85, url: "https://www.solidworks.com" },
-  { title: "Fusion 360", icon: <PenTool className="w-8 h-8" />, imgSrc: "https://upload.wikimedia.org/wikipedia/commons/d/db/Fusion360_Logo.svg", proficiency: 85, url: "https://www.autodesk.com/products/fusion-360" },
-  { title: "OpenFOAM CFD", icon: <Droplet className="w-8 h-8" />, imgSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaK9NB9jD4-F9Rb2cyTRq3Q2QapLJXevleHA&s", proficiency: 55, url: "https://www.openfoam.com" },
-  { title: "Ansys", icon: <Code2 className="w-8 h-8" />, imgSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0WS77jbQmdQGpxTj46JAeRwMnjJG1ufTphg&s", proficiency: 50, url: "https://www.ansys.com" },
-  { title: "Python", icon: <Database className="w-8 h-8" />, imgSrc: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1280px-Python-logo-notext.svg.png", proficiency: 80, url: "https://www.python.org" },
-  { title: "Arduino", icon: <Cpu className="w-8 h-8" />, imgSrc: "https://icon.horse/icon/arduino.cc", proficiency: 85, url: "https://www.arduino.cc" },
-  { title: "3D Printing", icon: <Boxes className="w-8 h-8" />, proficiency: 90 },
-  { title: "French (Bilingual)", icon: <Languages className="w-8 h-8" />, proficiency: 95, url: "https://julesverne.csf.bc.ca/" },
+const skillsData: SkillItem[] = [
+  { title: "XRD", icon: <Atom className="w-8 h-8" /> },
+  { title: "Texture Analysis", icon: <Compass className="w-8 h-8" /> },
+  { title: "Materials Characterization", icon: <Microscope className="w-8 h-8" /> },
+  { title: "Materials Preparation", icon: <FlaskConical className="w-8 h-8" /> },
+  { title: "Python", icon: <Database className="w-8 h-8" />, imgSrc: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1280px-Python-logo-notext.svg.png", url: "https://www.python.org" },
+  { title: "SolidWorks", icon: <Box className="w-8 h-8" />, imgSrc: "https://icon.horse/icon/solidworks.com", url: "https://www.solidworks.com" },
+  { title: "Fusion 360", icon: <PenTool className="w-8 h-8" />, imgSrc: "https://upload.wikimedia.org/wikipedia/commons/d/db/Fusion360_Logo.svg", url: "https://www.autodesk.com/products/fusion-360" },
+  { title: "3D Printing", icon: <Boxes className="w-8 h-8" /> },
+  { title: "Project Management", icon: <Kanban className="w-8 h-8" /> },
+  { title: "French (Bilingual)", icon: <Languages className="w-8 h-8" />, url: "https://julesverne.csf.bc.ca/" },
 ];
 
 export default function Skills() {
@@ -37,13 +57,13 @@ export default function Skills() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
           {skillsData.map((skill, index) => (
             <motion.div
-              key={index}
+              key={skill.title}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }} // 100ms stagger
+              transition={{ duration: 0.5, delay: index * 0.08, ease: "easeOut" }}
               className="group relative bg-[#111111] border border-white/5 rounded-2xl p-6 flex flex-col items-center justify-center text-center hover:border-primary/50 transition-all cursor-crosshair overflow-hidden"
             >
               {/* Subtle Purple Glow on Hover */}
@@ -57,10 +77,10 @@ export default function Skills() {
                   skill.icon
                 )}
               </div>
-              <h3 className="relative z-10 text-lg font-bold font-sans tracking-tight text-foreground mb-3">
-                {(skill as any).url ? (
+              <h3 className="relative z-10 text-base font-bold font-sans tracking-tight text-foreground leading-snug">
+                {skill.url ? (
                   <a
-                    href={(skill as any).url}
+                    href={skill.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-primary transition-colors duration-300 decoration-primary/30 hover:underline underline-offset-4"
@@ -71,16 +91,6 @@ export default function Skills() {
                   skill.title
                 )}
               </h3>
-
-              {/* Proficiency Bar */}
-              <div className="relative z-10 w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={isInView ? { width: `${skill.proficiency}%` } : { width: 0 }}
-                  transition={{ duration: 1, delay: 0.5 + (index * 0.1), ease: "easeOut" }}
-                  className="h-full bg-primary"
-                />
-              </div>
             </motion.div>
           ))}
         </div>

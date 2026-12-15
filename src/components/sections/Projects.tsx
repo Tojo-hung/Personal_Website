@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, FileText, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 
@@ -88,6 +88,51 @@ const projectsData: ProjectRecord[] = [
     gallery: [],
     pills: ["Event Organizing", "Semiconductors", "Speaker Outreach"],
     liveUrl: "https://www.cssic.ca/",
+  },
+  {
+    id: "muon-tof",
+    title: "Muon Time of Flight",
+    subtitle: "Cosmic-Ray Particle Physics Experiment",
+    tag: "Experimental Physics · Particle Detection",
+    year: "Fall 2026",
+    role: "Simulation, Calibration & Data Analysis",
+    tools: "Geant4 · Python · LabVIEW · NIM Electronics · PMT Scintillators",
+    summary:
+      "Measured the relativistic speed of cosmic-ray muons (0.988 ± 0.073 c) using dual scintillator paddles, NIM timing electronics, and a Geant4 Monte Carlo simulation.",
+    description:
+      "Measured the speed of sea-level cosmic-ray muons by timing coincident detections across two plastic scintillator paddles coupled to photomultiplier tubes at separations up to 3.36 m. Using a NIM coincidence timing chain (TFA, CFD, 200 ft delay line, TPHC, and MCA), a weighted linear fit across four valid runs yielded v = 0.988 ± 0.073 c (R² = 0.9917), matching our Geant4 simulation.\n\nI led the analytical modeling, Geant4 Monte Carlo simulation, full-system timing calibration, and Python statistical analysis.",
+    bullets: [
+      "Built a Python + Geant4 Monte Carlo simulation using the CAPRICE94 muon spectrum and 0.25 ns electronic jitter convolution.",
+      "Calibrated the full PMT-to-MCA timing chain with an ORTEC 462 Time Calibrator (0.8863 ± 0.0014 ns/bin, R² = 0.99994).",
+      "Extracted peak flight times via Poisson-weighted Gaussian fits with reduced chi-squared uncertainty inflation.",
+      "Measured muon velocity of 0.988 ± 0.073 c across 1.00 m to 3.36 m paddle separations, including a multi-floor stairwell run.",
+    ],
+    color: "from-[#050814] to-[#0f2447]",
+    image: "/images/muoncascade.jpg",
+    gallery: [
+      {
+        src: "/images/muon_TOF_apparatus.jpg",
+        caption: "Dual-paddle scintillator apparatus",
+      },
+      {
+        src: "/images/muon_TOF_data.png",
+        caption: "Distance vs. peak time linear fit (v = 0.988 ± 0.073 c)",
+      },
+      {
+        src: "/images/muon_TOF_spectrum_MCA.png",
+        caption: "MCA timing spectrum (Trial 5, 3.36 m)",
+      },
+      {
+        src: "/images/sim_tof_no_jitter.png",
+        caption: "Geant4 Monte Carlo TOF simulation (no jitter)",
+      },
+      {
+        src: "/images/sim_tof_with_jitter.png",
+        caption: "Geant4 simulation with 0.25 ns electronic jitter",
+      },
+    ],
+    pills: ["Experimental Physics", "Geant4", "Python", "Data Analysis"],
+    reportUrl: "/muon_TOF_report.pdf",
   },
   {
     id: "pole-figure-viewer",
@@ -402,6 +447,13 @@ export default function Projects() {
                         icon={<ExternalLink className="h-5 w-5" />}
                       />
                     )}
+                    {project.reportUrl && (
+                      <ProjectLink
+                        href={project.reportUrl}
+                        label="Read Report (PDF)"
+                        icon={<FileText className="h-5 w-5" />}
+                      />
+                    )}
                   </div>
                 </div>
               </div>
@@ -568,6 +620,20 @@ export default function Projects() {
                               ))}
                             </div>
                           </div>
+
+                          {selectedProject.reportUrl && (
+                            <div className="mt-8 border-t border-white/5 pt-6">
+                              <a
+                                href={selectedProject.reportUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-black"
+                              >
+                                <FileText className="h-4 w-4" />
+                                Read Full Report (PDF)
+                              </a>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>

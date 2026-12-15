@@ -32,5 +32,6 @@ export interface ProjectRecord {
   pills: string[];
   githubUrl?: string;
   liveUrl?: string;
+  reportUrl?: string;
   model3d?: ProjectModel3D;
 }
